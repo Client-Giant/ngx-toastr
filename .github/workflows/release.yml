@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      packages: write
 
     steps:
       - uses: actions/checkout@v4
@@ -20,28 +21,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "26"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@client-giant"
 
       - name: Update npm
         run: npm install -g npm@latest
 
       - run: npm ci
 
-      - run: npm run build
-
       - name: Configure git
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-      - name: Commit package-lock changes
-        run: |
-          git add package-lock.json
-          git diff --staged --quiet || git commit -m "chore: update package-lock.json [skip ci]"
-
+      # Bump before building so dist/ carries the new version; publishing the
+      # old one fails because that version already exists on the registry.
+      # `npm version` won't commit or tag outside the repo root, so do it here.
       - name: Increment version
         run: |
-          cd projects/ngx-toastr
-          npm version patch -m "chore: bump version to %s [skip ci]"
+          VERSION=$(cd projects/ngx-toastr && npm version patch --no-git-tag-version)
+          git add projects/ngx-toastr/package.json package-lock.json
+          git commit -m "chore: bump version to ${VERSION} [skip ci]"
+          git tag -a "${VERSION}" -m "${VERSION}"
+
+      - run: npm run build
 
       - name: Push changes
         run: git push --follow-tags
+
+      - name: Publish to GitHub Packages
+        run: cd dist/ngx-toastr && npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
