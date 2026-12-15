@@ -17,7 +17,7 @@
   "packageManager": "npm@11.7.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/scttcper/ngx-toastr"
+    "url": "https://github.com/client-giant/ngx-toastr"
   },
   "license": "MIT",
   "dependencies": {
@@ -29,7 +29,6 @@
     "@angular/router": "^22.3.3",
     "@ctrl/ngx-github-buttons": "^9.0.0",
     "bootstrap": "^5.3.8",
-    "karma-coverage-istanbul-reporter": "^3.0.3",
     "lodash-es": "^4.17.22",
     "rxjs": "~7.8.2",
     "tslib": "^2.8.1"
@@ -40,7 +39,7 @@
     "@angular/compiler-cli": "^22.3.3",
     "@types/jasmine": "~5.1.15",
     "@types/lodash-es": "^4.17.12",
-    "angular-eslint": "22.1.0",
+    "angular-eslint": "22.8.0",
     "cpy-cli": "^6.0.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
@@ -52,9 +51,9 @@
     "karma-coverage": "~2.2.1",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "ng-packagr": "^22.1.1",
+    "ng-packagr": "^22.3.0",
     "prettier": "^3.8.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "8.67.0"
+    "typescript-eslint": "8.76.0"
   }
 }
