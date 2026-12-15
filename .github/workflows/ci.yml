@@ -15,7 +15,7 @@ jobs:
       # https://github.com/actions/setup-node
       - uses: actions/setup-node@v6
         with:
-          node-version: 26
+          node-version-file: .nvmrc
           cache: 'npm'
       - run: npm ci
       - name: lint
@@ -25,6 +25,6 @@ jobs:
         run: npm run test:ci
       # https://github.com/codecov/codecov-action
       - name: coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
